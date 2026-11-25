@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Geocoding puts the house number before the street name for the countries in `DELIVERYPOINTS_STREET_NUMBER_FIRST_COUNTRIES` (default US, CA, GB, IE, AU, NZ); other countries keep `street number`.
+
 ## 2.2.0 — 2026-10-12
 
 - Access: the module declares its own access areas on its AppConfig and its admin views (copied from the
