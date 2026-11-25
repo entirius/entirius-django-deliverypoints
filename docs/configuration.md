@@ -13,6 +13,7 @@ The module works out of the box with zero configuration.
 | `DELIVERYPOINTS_SEARCH_RADIUS_KM` | `10` | Default radius (km) for the public nearby search endpoint |
 | `DELIVERYPOINTS_IMPORT_BATCH_SIZE` | `1000` | Internal batch size hint for CSV import |
 | `DELIVERYPOINTS_GOOGLE_GEOCODING_API_KEY` | `""` (empty) | Google Maps Geocoding API key. Empty = geocoding disabled |
+| `DELIVERYPOINTS_STREET_NUMBER_FIRST_COUNTRIES` | `["US", "CA", "GB", "IE", "AU", "NZ"]` | ISO alpha-2 codes of countries where geocoded streets read `344 Washington Avenue`; every other country reads `Marszalkowska 1` |
 
 ## Geocoding
 
