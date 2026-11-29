@@ -36,6 +36,12 @@ def is_available() -> bool:
     return bool(_get_api_key())
 
 
+def _compose_street(route: str, number: str, country: str) -> str:
+    """Join route and house number in the order used by the country."""
+    parts = [number, route] if country in dp_settings.get_street_number_first_countries() else [route, number]
+    return " ".join(p for p in parts if p)
+
+
 def _parse_address_components(components: list[dict]) -> dict:
     """Extract structured address from Google's address_components."""
     mapping = {
@@ -55,15 +61,9 @@ def _parse_address_components(components: list[dict]) -> dict:
                     result[key] = comp.get("short_name", "")
                 else:
                     result[key] = comp.get("long_name", "")
-    # Combine street_number + route into street
-    street_parts = []
-    if result.get("route"):
-        street_parts.append(result["route"])
-    if result.get("street_number"):
-        street_parts.append(result["street_number"])
-    result["street"] = " ".join(street_parts)
-    result.pop("street_number", None)
-    result.pop("route", None)
+    result["street"] = _compose_street(
+        result.pop("route", ""), result.pop("street_number", ""), result.get("country", "")
+    )
     return result
 
 
